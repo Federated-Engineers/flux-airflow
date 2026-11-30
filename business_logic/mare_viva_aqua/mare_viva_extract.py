@@ -1,19 +1,18 @@
-import os
-import logging
-from datetime import datetime, timezone
-from io import BytesIO
-from hashlib import sha256
-
-import json
-import boto3
 import base64
+import json
+import logging
+import os
+from datetime import datetime, timezone
+from hashlib import sha256
+from io import BytesIO
+
+import boto3
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
-from sqlalchemy import create_engine, text, inspect
-from sqlalchemy.engine import URL
 from botocore.exceptions import ClientError
-
+from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.engine import URL
 
 log = logging.getLogger(__name__)
 SCHEMA = 'historical'

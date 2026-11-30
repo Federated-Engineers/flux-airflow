@@ -1,9 +1,10 @@
 from datetime import datetime, timedelta, timezone
+
 from airflow.decorators import dag, task
 from airflow.models import Variable
-from business_logic.mare_viva_aqua.mare_viva_extract import extract_and_load_to_s3, validate_data, register_tables_in_glue
 
-
+from business_logic.mare_viva_aqua.mare_viva_extract import (
+    extract_and_load_to_s3, register_tables_in_glue, validate_data)
 
 
 @dag(dag_id='mare_viva_data_lake', schedule='@daily',
