@@ -14,8 +14,10 @@ from business_logic.mare_viva_aqua.mare_viva_extract import (
 def mare_viva_data_lake():
     @task
     def extraction_window():
-        return {'start': Variable.get('last_extraction_date', default_var=None),
-                'end': datetime.now(timezone.utc).isoformat()}
+        return {
+            'start': Variable.get('last_extraction_date', default_var=None),
+            'end': datetime.now(timezone.utc).isoformat(),
+        }
 
     @task
     def extract(window):
